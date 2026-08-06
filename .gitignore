@@ -1,0 +1,7 @@
+public/
+.museed/
+.museed-manifest.json
+museed.local.toml
+.env
+.env.*
+private/
