@@ -536,8 +536,7 @@ img {
 
 .museed-card-date,
 .museed-card-section,
-.museed-card-tags,
-.museed-card-contributor {
+.museed-card-tags {
   color: var(--museed-muted);
   font-size: 0.8rem;
 }
@@ -580,10 +579,6 @@ img {
   margin: 0 var(--museed-card-padding) var(--museed-card-padding);
   padding: 0;
   list-style: none;
-}
-
-.museed-card-contributor {
-  margin: 0.75rem 0 0;
 }
 
 .museed-cover {
@@ -832,6 +827,63 @@ body[data-cover-heading-layout="separate"].museed-post .museed-post-lead:has(.mu
   max-width: var(--museed-prose-width);
 }
 
+.museed-tag-list > h1 {
+  margin-block: 0 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.museed-tag-summaries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.museed-tag-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  background: var(--museed-card-surface);
+  border: 1px solid var(--museed-rule);
+  border-radius: var(--museed-card-radius);
+}
+
+.museed-tag-summary:hover,
+.museed-tag-summary:focus-within {
+  border-color: var(--museed-accent);
+}
+
+.museed-tag-summary a {
+  min-width: 0;
+  color: var(--museed-ink);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.museed-tag-summary a:hover {
+  color: var(--museed-accent);
+}
+
+.museed-tag-count {
+  flex: 0 0 auto;
+  min-width: 1.75rem;
+  padding: 0.1rem 0.45rem;
+  color: var(--museed-muted);
+  background: var(--museed-soft-surface);
+  border-radius: 999rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+}
+
 .museed-prose-layout {
   container-type: inline-size;
 }
@@ -1005,12 +1057,21 @@ body[data-cover-heading-layout="overlay"].museed-page
 }
 
 .museed-post .museed-metadata-section,
-.museed-post .museed-metadata-tags {
+.museed-post .museed-metadata-tag {
   padding: 0.25rem 0.75rem;
   color: var(--museed-metadata-ink);
   background: var(--museed-soft-surface);
   border-radius: 9999px;
   font-size: 0.8rem;
+}
+
+.museed-metadata-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .museed-post .museed-metadata-section {
