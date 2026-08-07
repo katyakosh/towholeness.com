@@ -393,9 +393,10 @@ img {
   text-decoration: none;
 }
 
-.museed-site-navigation ul {
+.museed-site-navigation > ul {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem 1.25rem;
   margin: 0;
   padding: 0;
@@ -407,6 +408,72 @@ img {
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
+}
+
+.museed-language-selector {
+  position: relative;
+  margin-inline-end: 0.25rem;
+}
+
+.museed-language-selector-disclosure {
+  position: relative;
+}
+
+.museed-language-selector-current {
+  padding: 0.2rem 0.35rem;
+  color: var(--museed-muted);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.museed-language-selector-current::-webkit-details-marker {
+  display: none;
+}
+
+.museed-language-selector-current::after {
+  margin-inline-start: 0.25rem;
+  content: "▾";
+  font-size: 0.7em;
+}
+
+.museed-language-selector-options {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  display: none;
+  min-width: 4.5rem;
+  margin: 0;
+  padding: 0.35rem;
+  background: var(--museed-card-surface);
+  border: 1px solid var(--museed-rule);
+  border-radius: var(--museed-radius);
+  box-shadow: var(--museed-card-shadow);
+  list-style: none;
+}
+
+.museed-language-selector-options li + li {
+  margin-top: 0.15rem;
+}
+
+.museed-language-selector-options a {
+  display: block;
+  padding: 0.3rem 0.45rem;
+  border-radius: var(--museed-radius);
+  white-space: nowrap;
+}
+
+.museed-language-selector-options a:hover,
+.museed-language-selector-options a:focus-visible {
+  background: var(--museed-soft-surface);
+}
+
+.museed-language-selector-disclosure[open] > .museed-language-selector-options,
+.museed-language-selector-disclosure:hover > .museed-language-selector-options,
+.museed-language-selector-disclosure:focus-within > .museed-language-selector-options {
+  display: block;
 }
 
 .museed-main {
@@ -1434,7 +1501,7 @@ body[data-cover-heading-layout="overlay"].museed-page
     padding-block: 1rem;
   }
 
-  .museed-site-navigation ul {
+  .museed-site-navigation > ul {
     gap: 0.5rem 1rem;
   }
 
